@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar Pembelian{% endblock %}
+{% block page_title %}Daftar Pembelian{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center" style="background-color: rgb(235, 125, 125); background-image: linear-gradient(180deg, rgb(215, 207, 54) 0%,  100%);">
+        <h5 class="mb-0"><i class="fas fa-shopping-cart"></i> Data Pembelian</h5>
+    </div>
+    <div class="card-body">
+        <!-- Button trigger modal -->
+        <div class="mb-3">
+            <button type="button" class="btn" style="background-color:rgb(235, 125, 125); color: white;" data-bs-toggle="modal" data-bs-target="#tambahLogModal">
+                <i class="fas fa-plus"></i> Tambah Pembelian
+            </button>
+        </div>
+
+        <!-- Table Log Aktivitas -->
+        <div class="table-responsive">
+            <table id="produkTablePembelian" class="table table-hover table-bordered mb-0">
+                <thead style="background-color: rgba(235, 125, 125);" class="text-center">
+                    <tr>
+                        <th>supplier</th>
+                        <th>tanggal</th>
+                        <th>total</th>
+                        <th>status</th>
+                        <th>keterangan</th>
+                        <th style="width: 120px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pembelian in pembelian %}
+                    <tr>
+                        <td>{{ pembelian.supplier }}</td>
+                        <td>{{ pembelian.tanggal }}</td>
+                        <td>{{ pembelian.total }}</td>
+                        <td>{{ pembelian.status }}</td>
+                        <td>{{ pembelian.keterangan }}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-warning edit-btn" data-id="{{ pembelian.id }}"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger delete-btn" data-id="{{ pembelian.id }}"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Belum ada data pembelian.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center" style="background-color: rgb(235, 125, 125); background-image: linear-gradient(180deg, rgb(215, 207, 54) 0%,  100%);">
+        <h5 class="mb-0"><i class="fas fa-list"></i> Data Detail Pembelian</h5>
+    </div>
+    <div class="card-body">
+        <!-- Button trigger modal -->
+        <div class="mb-3">
+            <button type="button" class="btn" style="background-color:rgb(235, 125, 125); color: white;" data-bs-toggle="modal" data-bs-target="#tambahPembelianModal">
+                <i class="fas fa-plus"></i> Tambah Detail Pembelian
+            </button>
+        </div>
+
+        <!-- Table Gudang -->
+        <div class="table-responsive">
+            <table id="produkTableDetailPembelian" class="table table-hover table-bordered mb-0">
+                <thead style="background-color: rgba(235, 125, 125);" class="text-center">
+                    <tr>
+                        <th>pembelian</th>
+                        <th>produk</th>
+                        <th>qty</th>
+                        <th>harga_beli</th>
+                        <th>subtotal</th>
+                        <th style="width: 120px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dp in detail_pembelian %}
+                    <tr>
+                        <td>{{ dp.pembelian }}</td>
+                        <td>{{ dp.produk }}</td>
+                        <td>{{ dp.qty }}</td>
+                        <td>{{ dp.harga_beli }}</td>
+                        <td>{{ dp.subtotal }}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-warning edit-btn" data-id="{{ dp.id }}"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger delete-btn" data-id="{{ dp.id }}"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Belum ada data detail pembelian.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Include Bootstrap JS + jQuery + DataTables -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<!-- Include SweetAlert2 CSS and JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#produkTablePembelian').DataTable({
+            "language": {
+                "emptyTable": "Belum ada data pembelian."
+            },
+            "lengthChange": false
+        });
+
+        $('#produkTableDetailPembelian').DataTable({
+            "language": {
+                "emptyTable": "Belum ada data detail pembelian."
+            },
+            "lengthChange": false
+        });
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Daftar Supplier{% endblock %}
+{% block page_title %}Daftar Supplier{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center" style="background-color: rgb(235, 125, 125); background-image: linear-gradient(180deg, rgb(215, 207, 54) 0%,  100%);">
+        <h5 class="mb-0"><i class="fas fa-truck"></i> Data Supplier</h5>
+    </div>
+    <div class="card-body">
+        <!-- Button trigger modal -->
+        <div class="mb-3">
+            <button type="button" class="btn" style="background-color:rgb(235, 125, 125); color: white;" data-bs-toggle="modal" data-bs-target="#tambahSupplierModal">
+                <i class="fas fa-plus"></i> Tambah Supplier
+            </button>
+        </div>
+
+        <!-- Table Supplier -->
+        <div class="table-responsive">
+            <table id="produkTableSupplier" class="table table-hover table-bordered mb-0">
+                <thead style="background-color: rgba(235, 125, 125);" class="text-center">
+                    <tr>
+                        <th>Nama</th>
+                        <th>kontak</th>
+                        <th>alamat</th>
+                        <th>email</th>
+                        <th>aktif</th>
+                        <th style="width: 120px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in supplier %}
+                    <tr>
+                        <td>{{ s.nama }}</td>
+                        <td>{{ s.kontak }}</td>
+                        <td>{{ s.alamat }}</td>
+                        <td>{{ s.email }}</td>
+                        <td>{{ s.aktif }}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-warning edit-btn" data-id="{{ s.id }}"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger delete-btn" data-id="{{ s.id }}"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Belum ada data supplier.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center" style="background-color: rgb(235, 125, 125); background-image: linear-gradient(180deg, rgb(215, 207, 54) 0%,  100%);">
+        <h5 class="mb-0"><i class="fas fa-warehouse"></i> Data Gudang</h5>
+    </div>
+    <div class="card-body">
+        <!-- Button trigger modal -->
+        <div class="mb-3">
+            <button type="button" class="btn" style="background-color:rgb(235, 125, 125); color: white;" data-bs-toggle="modal" data-bs-target="#tambahGudangModal">
+                <i class="fas fa-plus"></i> Tambah Gudang
+            </button>
+        </div>
+
+        <!-- Table Gudang -->
+        <div class="table-responsive">
+            <table id="produkTableGudang" class="table table-hover table-bordered mb-0">
+                <thead style="background-color: rgba(235, 125, 125);" class="text-center">
+                    <tr>
+                        <th>Nama</th>
+                        <th>lokasi</th>
+                        <th>penanggung_jawab</th>
+                        <th>kapasitas</th>
+                        <th>aktif</th>
+                        <th style="width: 120px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for g in gudang %}
+                    <tr>
+                        <td>{{ g.nama }}</td>
+                        <td>{{ g.lokasi }}</td>
+                        <td>{{ g.penanggung_jawab }}</td>
+                        <td>{{ g.kapasitas }}</td>
+                        <td>{{ g.aktif }}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-warning edit-btn" data-id="{{ g.id }}"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger delete-btn" data-id="{{ g.id }}"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Belum ada data gudang.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header text-white d-flex justify-content-between align-items-center" style="background-color: rgb(189, 131, 131); background-image: linear-gradient(180deg, rgb(215, 207, 54) 0%,  100%);">
+        <h5 class="mb-0"><i class="fas fa-undo"></i> Data Retur Barang</h5>
+    </div>
+    <div class="card-body">
+        <!-- Button trigger modal -->
+        <div class="mb-3">
+            <button type="button" class="btn" style="background-color:rgb(189, 131, 131); color: white;" data-bs-toggle="modal" data-bs-target="#tambahReturModal">
+                <i class="fas fa-plus"></i> Tambah Retur Barang
+            </button>
+        </div>
+
+        <!-- Table Supplier -->
+        <div class="table-responsive">
+            <table id="produkTableRetur" class="table table-hover table-bordered mb-0">
+                <thead style="background-color: rgb(189, 131, 131);" class="text-center">
+                    <tr>
+                        <th>penjualan</th>
+                        <th>produk</th>
+                        <th>qty</th>
+                        <th>tanggal</th>
+                        <th>alasan</th>
+                        <th style="width: 120px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rp in retur_penjualan %}
+                    <tr>
+                        <td>{{ rp.penjualan }}</td>
+                        <td>{{ rp.produk }}</td>
+                        <td>{{ rp.qty }}</td>
+                        <td>{{ rp.tanggal }}</td>
+                        <td>{{ rp.alasan }}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-warning edit-btn" data-id="{{ rp.id }}"><i class="fas fa-edit"></i></button>
+                            <button class="btn btn-sm btn-danger delete-btn" data-id="{{ rp.id }}"><i class="fas fa-trash-alt"></i></button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Belum ada data retur barang.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Include Bootstrap JS + jQuery + DataTables -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<!-- Include SweetAlert2 CSS and JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#produkTableSupplier').DataTable({
+            "language": {
+                "emptyTable": "Belum ada data supplier."
+            },
+            "lengthChange": false
+        });
+
+        $('#produkTableGudang').DataTable({
+            "language": {
+                "emptyTable": "Belum ada data gudang."
+            },
+            "lengthChange": false
+        });
+
+        $('#produkTableRetur').DataTable({
+            "language": {
+                "emptyTable": "Belum ada data retur barang."
+            },
+            "lengthChange": false
+        });
+    });
+</script>
+
+{% endblock %}
